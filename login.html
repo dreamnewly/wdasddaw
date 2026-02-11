@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff4757" />
+  <title>Вход - EvilCorp Dating App</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+      overflow-x: hidden;
+      transition: background .35s ease, color .25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    :root {
+      --primary: #FF4757;
+      --primary-hover: #ff6b81;
+      --secondary: #5352ed;
+      --accent: #2ed573;
+      --bg-body: #f2f4fb;
+      --bg-card: #ffffff;
+      --bg-glass: rgba(255,255,255,.78);
+      --bg-input: #f7f9ff;
+      --text-main: #1f2330;
+      --text-sub: #6c7486;
+      --text-light: #a4adbd;
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --shadow-sm: 0 4px 10px rgba(0,0,0,.06);
+      --shadow-md: 0 10px 24px rgba(0,0,0,.08);
+      --shadow-lg: 0 24px 60px rgba(0,0,0,.12);
+      --backdrop: blur(18px);
+      --ease: cubic-bezier(.2,.9,.2,1);
+      --gradient-primary: linear-gradient(135deg, #FF4757 0%, #ff6b81 100%);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0f111a;
+      --bg-card: #1b1f2c;
+      --bg-glass: rgba(27,31,44,.78);
+      --bg-input: #2a2f42;
+      --text-main: #ffffff;
+      --text-sub: #a9b2c6;
+      --text-light: #65708b;
+      --shadow-sm: 0 4px 10px rgba(0,0,0,.35);
+      --shadow-md: 0 10px 24px rgba(0,0,0,.45);
+      --shadow-lg: 0 24px 60px rgba(0,0,0,.55);
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .18;
+      z-index: -1;
+      animation: floatBg 18s ease-in-out infinite alternate;
+    }
+    body::before { background: var(--primary); top: -12%; left: -12%; }
+    body::after { background: var(--secondary); bottom: -12%; right: -12%; animation-delay: -8s; }
+
+    @keyframes floatBg {
+      0% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(40px,-30px) scale(1.06); }
+      100% { transform: translate(-30px,25px) scale(1); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: var(--bg-glass);
+      backdrop-filter: var(--backdrop);
+      box-shadow: var(--shadow-md);
+      font-size: 22px;
+      transition: transform .3s ease;
+      z-index: 1000;
+    }
+    .theme-toggle:hover { transform: scale(1.1) rotate(15deg); }
+    .theme-toggle::after { content: "🌙"; }
+    [data-theme="dark"] .theme-toggle::after { content: "☀️"; }
+
+    .login-container {
+      background: var(--bg-glass);
+      backdrop-filter: var(--backdrop);
+      -webkit-backdrop-filter: var(--backdrop);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      padding: 48px 40px;
+      max-width: 460px;
+      width: 90%;
+      animation: slideUp .6s var(--ease);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      font-weight: 900;
+      font-size: 24px;
+    }
+    
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--gradient-primary);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(255,71,87,.25);
+      font-size: 26px;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 800;
+      margin: 0 0 8px 0;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-sub);
+      margin-bottom: 32px;
+      font-size: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 15px;
+      transition: all .25s ease;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 4px rgba(255,71,87,.10);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all .3s ease;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: white;
+      box-shadow: 0 10px 25px rgba(255,71,87,.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(255,71,87,.35);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .register-link {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    .register-link a {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .register-link a:hover {
+      color: var(--primary-hover);
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      animation: slideUp .4s ease;
+    }
+
+    .alert-error {
+      background: rgba(255,71,87,.10);
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .alert-success {
+      background: rgba(46,213,115,.10);
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .alert-info {
+      background: rgba(83,82,237,.10);
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+    }
+
+    @media (max-width: 600px) {
+      .login-container {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()"></button>
+
+  <div class="login-container">
+    <div class="logo">
+      <div class="logo-icon">💕</div>
+      <span>EvilCorp</span>
+    </div>
+
+    <h1>С возвращением!</h1>
+    <p class="subtitle">Войдите в свой аккаунт</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="your@email.com" required autofocus>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" placeholder="Введите пароль" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary">
+        🔐 Войти
+      </button>
+    </form>
+
+    <div class="register-link">
+      Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    }
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+</body>
+</html>
